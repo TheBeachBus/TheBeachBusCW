@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Beach Bus</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background-color: #fff7e6; /* zand */
+      color: #333;
+    }
+    header {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e'),
+        url('https://images.unsplash.com/photo-1520975922284-9d6bdfb2c3b7');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 110px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+    header p { font-size: 1.2em; }
+    nav {
+      background-color: #00bcd4; /* zee-blauw */
+      padding: 12px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .image-row img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      border-left: 6px solid #8bbcff; /* pastel blauw */
+    }
+    button {
+      background-color: #ff9800; /* zon-oranje */
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background-color: #f57c00;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background-color: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Beach Bus</h1>
+  <p>Alles voor een ontspannen en onvergetelijke stranddag</p>
+  <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Nu boeken</button>
+</header>
+
+<nav>
+  <a href="#about">Over ons</a>
+  <a href="#services">Aanbod</a>
+  <a href="#booking">Boeken</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <h2>Over The Beach Bus</h2>
+  <p>The Beach Bus brengt de ultieme Curaçaose strandervaring naar jou toe. Met comfortabele strandfaciliteiten, zomerse spellen en een relaxte vibe zorgen wij voor een zorgeloze en onvergetelijke stranddag.</p>
+
+  <div class="image-row">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Strand Curaçao">
+    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206" alt="Strandstoelen">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Beach vibes">
+  </div>
+</section>
+
+<section id="services">
+  <h2>Ons aanbod</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Strandset</h3>
+      <p>2 strandstoelen + parasol</p>
+      <p><strong>€25 per dag</strong></p>
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" style="width:100%;border-radius:14px;margin-top:10px;">
+    </div>
+    <div class="card">
+      <h3>Spellenpakket</h3>
+      <p>Cornhole, Bierpong & Gigantische Jenga</p>
+      <p><strong>€30 per dag</strong></p>
+      <img src="https://images.unsplash.com/photo-1520975922284-9d6bdfb2c3b7" style="width:100%;border-radius:14px;margin-top:10px;">
+    </div>
+    <div class="card">
+      <h3>Compleet pakket</h3>
+      <p>Strandset + spellenpakket</p>
+      <p><strong>€50 per dag</strong></p>
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" style="width:100%;border-radius:14px;margin-top:10px;">
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Boeking</h2>
+  <form onsubmit="handleBooking(event)">
+    <input type="text" id="name" placeholder="Naam" required />
+    <input type="email" id="email" placeholder="E-mailadres" required />
+    <input type="date" id="startDate" required />
+    <input type="number" id="days" placeholder="Aantal dagen" min="1" value="1" required />
+    <select id="package" required>
+      <option value="">Kies een pakket</option>
+      <option value="25">Strandset</option>
+      <option value="30">Spellenpakket</option>
+      <option value="50">Compleet pakket</option>
+    </select>
+    <p><strong>Totaalprijs: €<span id="total">0</span></strong></p>
+    <button type="submit">Boek & betaal (demo)</button>
+  </form>
+  <p id="confirmation" style="margin-top:15px; font-weight:bold;"></p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>E-mail: info@thebeachbus.com</p>
+  <p>Telefoon: +599 9 123 4567</p>
+</section>
+
+<footer>
+  <p>© 2026 The Beach Bus – Alle rechten voorbehouden</p>
+</footer>
+
+<script>
+  const packageSelect = document.getElementById('package');
+  const daysInput = document.getElementById('days');
+  const totalSpan = document.getElementById('total');
+
+  function updateTotal() {
+    const price = Number(packageSelect.value);
+    const days = Number(daysInput.value);
+    totalSpan.textContent = price * days;
+  }
+
+  packageSelect.addEventListener('change', updateTotal);
+  daysInput.addEventListener('input', updateTotal);
+
+  function handleBooking(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    document.getElementById('confirmation').innerText = `Bedankt ${name}! Je boeking is succesvol geregistreerd. (Demo betaling)`;
+    event.target.reset();
+    totalSpan.textContent = 0;
+  }
+</script>
+
+</body>
+</html>
